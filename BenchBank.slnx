@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AccountManagement/AccountManagement.csproj" Id="c48030fb-f074-4977-8c2c-afbf1122b4bb" />
+  <Project Path="CustomerManagement/CustomerManagement.csproj" />
+</Solution>
