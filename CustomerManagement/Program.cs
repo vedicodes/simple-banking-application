@@ -1,3 +1,4 @@
+using CustomerManagement.Clients;
 using CustomerManagement.Repositories;
 using CustomerManagement.Services;
 using Scalar.AspNetCore;
@@ -12,6 +13,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+
+builder.Services.AddHttpClient<IAccountServiceClient, AccountServiceClient>(client => 
+{
+    client.BaseAddress = new Uri("https://localhost:7073");
+});
 
 var app = builder.Build();
 

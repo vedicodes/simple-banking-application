@@ -1,4 +1,5 @@
-﻿using CustomerManagement.DTOs;
+﻿using CustomerManagement.Clients;
+using CustomerManagement.DTOs;
 using CustomerManagement.Entities;
 using CustomerManagement.Repositories;
 
@@ -7,10 +8,12 @@ namespace CustomerManagement.Services
     public class CustomerService : ICustomerService
     {
         private readonly ICustomerRepository _customerRepository;
+        private readonly IAccountServiceClient _accountServiceClient;
 
-        public CustomerService(ICustomerRepository customerRepository)
+        public CustomerService(ICustomerRepository customerRepository, IAccountServiceClient accountServiceClient)
         {
             _customerRepository = customerRepository;
+            _accountServiceClient = accountServiceClient;
         }
 
         public async Task<CustomerResponse> CreateCustomerAsync(CreateCustomerRequest createCustomer)
@@ -77,6 +80,7 @@ namespace CustomerManagement.Services
 
         public async Task<bool> DeleteCustomerAsync(Guid id)
         {
+            await _accountServiceClient.DeleteCustomerAccountByIdAsync(id);
             return await _customerRepository.DeleteAsync(id);
         }
     }

@@ -15,13 +15,6 @@ namespace AccountManagement.Controllers
             _accountService = accountService;
         }
 
-        [HttpPost]
-        public async Task<ActionResult<Guid>> Create(CreateAccountRequest request)
-        {
-            var created = await _accountService.CreateAccountAsync(request.CustomerId);
-            return CreatedAtAction(nameof(GetById), new { request.CustomerId }, created);
-        }
-
         [HttpPatch("{customerId:guid}/Deposit")]
         public async Task<ActionResult<bool>> Deposit(Guid customerId, DepositAmountRequest request)
         {
@@ -45,6 +38,9 @@ namespace AccountManagement.Controllers
         [HttpGet("{customerId:guid}", Name = nameof(GetById))]
         public async Task<ActionResult> GetById(Guid customerId)
         {
+            if (customerId == Guid.Empty)
+                return BadRequest("Invalid customer id provided.");
+
             var account = await _accountService.GetAccountByCustomerIdAsync(customerId);
             return account is null ? NotFound() : Ok(account);
         }
@@ -52,6 +48,9 @@ namespace AccountManagement.Controllers
         [HttpDelete("{customerId:guid}")]
         public async Task<ActionResult> Delete(Guid customerId)
         {
+            if (customerId == Guid.Empty)
+                return BadRequest("Invalid customer id provided.");
+
             var deleted = await _accountService.DeleteAccountByCustomerIdAsync(customerId);
             return deleted ? NoContent() : NotFound();
         }

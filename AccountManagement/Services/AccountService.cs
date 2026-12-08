@@ -16,40 +16,15 @@ namespace AccountManagement.Services
             _customerServiceClient = customerServiceClient;
         }
 
-        public async Task<AccountDetailResponse> CreateAccountAsync(Guid customerId)
-        {
-            var customer = await _customerServiceClient.GetCustomerByIdAsync(customerId);
-            if (customer == null)
-                throw new ArgumentException("Customer does not exist.");
-
-            var account = new Account 
-            {
-                Balance = 0,
-                CustomerId = customerId,
-                Id = Guid.CreateVersion7()
-            };
-
-            await _accountRepository.AddAsync(account);
-
-            return new AccountDetailResponse 
-            {
-                Balance = 0,
-                Email = customer.Email,
-                Firstname = customer.Firstname,
-                Lastname = customer.Lastname,
-                Id = account.Id
-            };
-        }
-
         public async Task<bool> DepositMoneyAsync(Guid customerId, decimal amount)
         {
             var customer = await _customerServiceClient.GetCustomerByIdAsync(customerId);
             if (customer == null)
-                throw new ArgumentException("Customer does not exist.");
+                throw new ArgumentException("Customer does not exist.", nameof(customerId));
 
             var account = await _accountRepository.GetByCustomerIdAsync(customerId);
             if (account == null)
-                return false;
+                account = await CreateAccountAsync(customerId);
 
             account.Balance += amount;
 
@@ -60,11 +35,14 @@ namespace AccountManagement.Services
         {
             var customer = await _customerServiceClient.GetCustomerByIdAsync(customerId);
             if (customer == null)
-                throw new ArgumentException("Customer does not exist.");
+                throw new ArgumentException("Customer does not exist.", nameof(customerId));
 
             var account = await _accountRepository.GetByCustomerIdAsync(customerId);
             if (account == null)
                 return false;
+
+            if (account.Balance < amount)
+                throw new ArgumentException("Invalid withdraw amount.", nameof(amount));
 
             account.Balance -= amount;
 
@@ -98,6 +76,20 @@ namespace AccountManagement.Services
                 return false;
 
             return await _accountRepository.DeleteAsync(account.Id);
+        }
+
+        private async Task<Account> CreateAccountAsync(Guid customerId)
+        {
+            var account = new Account
+            {
+                Balance = 0,
+                CustomerId = customerId,
+                Id = Guid.CreateVersion7()
+            };
+
+            await _accountRepository.AddAsync(account);
+
+            return account;
         }
     }
 }
