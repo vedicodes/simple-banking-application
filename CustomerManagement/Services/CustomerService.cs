@@ -77,10 +77,6 @@ namespace CustomerManagement.Services
 
         public async Task<bool> DeleteCustomerAsync(Guid id)
         {
-            var customer = await _customerRepository.GetByIdAsync(id);
-            if (customer == null)
-                return false;
-
             return await _customerRepository.DeleteAsync(id);
         }
     }
