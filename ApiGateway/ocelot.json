@@ -1,0 +1,67 @@
+{
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/accounts/{customerId}/deposit",
+      "DownstreamPathTemplate": "/Account/{customerId}/Deposit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "accountmanagement",
+          "Port": 8080
+        }
+      ],
+      "UpstreamHttpMethod": [ "Patch" ]
+    },
+    {
+      "UpstreamPathTemplate": "/accounts/{customerId}/withdraw",
+      "DownstreamPathTemplate": "/Account/{customerId}/Withdraw",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "accountmanagement",
+          "Port": 8080
+        }
+      ],
+      "UpstreamHttpMethod": [ "Patch" ]
+    },
+    {
+      "UpstreamPathTemplate": "/accounts/{customerId}",
+      "DownstreamPathTemplate": "/Account/{customerId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "accountmanagement",
+          "Port": 8080
+        }
+      ],
+      "UpstreamHttpMethod": [ "Get", "Delete" ]
+    },
+    {
+      "UpstreamPathTemplate": "/customers",
+      "DownstreamPathTemplate": "/Customer",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "customermanagement",
+          "Port": 8080
+        }
+      ],
+      "UpstreamHttpMethod": [ "Get", "Post" ]
+    },
+    {
+      "UpstreamPathTemplate": "/customers/{id}",
+      "DownstreamPathTemplate": "/Customer/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "customermanagement",
+          "Port": 8080
+        }
+      ],
+      "UpstreamHttpMethod": [ "Get", "Put", "Delete" ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5074"
+  }
+}

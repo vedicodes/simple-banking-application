@@ -4,12 +4,16 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
       - CustomerService__BaseUrl=http://customermanagement:8080
-    ports:
-      - "5073:8080"
+
   customermanagement:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
       - AccountService__BaseUrl=http://accountmanagement:8080
+
+  apigateway:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
     ports:
-      - "5072:8080"
+      - "5074:8080"
