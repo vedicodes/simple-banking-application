@@ -16,7 +16,8 @@ builder.Services.AddScoped<IAccountService, AccountService>();
 
 builder.Services.AddHttpClient<ICustomerServiceClient, CustomerServiceClient>(client => 
 {
-    client.BaseAddress = new Uri("https://localhost:7072");
+    var baseUrl = builder.Configuration["CustomerService:BaseUrl"] ?? throw new InvalidOperationException("CustomerService:BaseUrl is not configured");
+    client.BaseAddress = new Uri(baseUrl);
 });
 
 var app = builder.Build();
@@ -28,8 +29,6 @@ if (app.Environment.IsDevelopment())
 
     app.MapScalarApiReference();
 }
-
-app.UseHttpsRedirection();
 
 app.UseAuthorization();
 

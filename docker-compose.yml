@@ -1,0 +1,13 @@
+services:
+  accountmanagement:
+    image: ${DOCKER_REGISTRY-}accountmanagement
+    build:
+      context: .
+      dockerfile: AccountManagement/Dockerfile
+
+  customermanagement:
+    image: ${DOCKER_REGISTRY-}customermanagement
+    build:
+      context: .
+      dockerfile: CustomerManagement/Dockerfile
+
