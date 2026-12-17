@@ -1,6 +1,53 @@
-@ApiGateway_HostAddress = http://localhost:5243
+@BaseUrl = http://localhost:5074
+@CustomerId = 01a2841c-def0-75e8-9eee-dde26be73262
 
-GET {{ApiGateway_HostAddress}}/weatherforecast/
-Accept: application/json
+### Customer / Create
+POST {{BaseUrl}}/customers/
+Content-Type: application/json
 
-###
+{
+    "Firstname": "John",
+    "Lastname": "Doe",
+    "Email": "john.doe@example.com"
+}
+
+### Customer / GetAll
+GET {{BaseUrl}}/customers/
+
+### Customer / GetById
+GET {{BaseUrl}}/customers/{{CustomerId}}
+
+### Customer / Update
+PUT {{BaseUrl}}/customers/{{CustomerId}}
+Content-Type: application/json
+
+{
+    "Firstname": "Jane",
+    "Lastname": "Doe",
+    "Email": "jane.doe@example.com"
+}
+
+### Customer / Delete
+DELETE {{BaseUrl}}/customers/{{CustomerId}}
+
+### Account / Deposit
+PATCH {{BaseUrl}}/accounts/{{CustomerId}}/deposit
+Content-Type: application/json
+
+{
+    "Amount": 10
+}
+
+### Account / Withdraw
+PATCH {{BaseUrl}}/accounts/{{CustomerId}}/withdraw
+Content-Type: application/json
+
+{
+    "Amount": 5
+}
+
+### Account / GetById
+GET {{BaseUrl}}/accounts/{{CustomerId}}
+
+### Account / Delete
+DELETE {{BaseUrl}}/accounts/{{CustomerId}}

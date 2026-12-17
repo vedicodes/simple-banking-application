@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CustomerManagement.Controllers
 {
+    [Route("api/[controller]")]
     [ApiController]
-    [Route("[controller]")]
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerService _customerService;

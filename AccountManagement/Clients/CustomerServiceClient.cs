@@ -13,7 +13,7 @@ namespace AccountManagement.Clients
 
         public async Task<CustomerDetailResponse?> GetCustomerByIdAsync(Guid customerId)
         {
-            var response = await _httpClient.GetAsync($"/Customer/{customerId}");
+            var response = await _httpClient.GetAsync($"/api/Customer/{customerId}");
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {

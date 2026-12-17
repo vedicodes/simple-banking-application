@@ -1,19 +1,68 @@
 services:
+  eureka:
+    environment:
+      - EUREKA_INSTANCE_HOSTNAME=eureka
+      - EUREKA_CLIENT_REGISTERWITHEUREKA=false
+      - EUREKA_CLIENT_FETCHREGISTRY=false
+      - EUREKA_SERVER_ENABLESELFPRESERVATION=false
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:8761/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  
   accountmanagement:
+    hostname: accountmanagement
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
-      - CustomerService__BaseUrl=http://customermanagement:8080
+      - CustomerService__BaseUrl=http://customermanagement
+      - Eureka__Client__ServiceUrl=http://eureka:8761/eureka/
+      - Eureka__Client__ShouldRegisterWithEureka=true
+      - Eureka__Client__ShouldFetchRegistry=true
+      - Eureka__Instance__AppName=accountmanagement
+      - Eureka__Instance__HostName=accountmanagement
+      - Eureka__Instance__Port=8080
+      - Eureka__Instance__PreferIpAddress=false
+      - Eureka__Instance__HealthCheckUrlPath=/health
+    depends_on:
+      eureka:
+        condition: service_healthy
 
   customermanagement:
+    hostname: customermanagement
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
-      - AccountService__BaseUrl=http://accountmanagement:8080
+      - AccountService__BaseUrl=http://accountmanagement
+      - Eureka__Client__ServiceUrl=http://eureka:8761/eureka/
+      - Eureka__Client__ShouldRegisterWithEureka=true
+      - Eureka__Client__ShouldFetchRegistry=true
+      - Eureka__Instance__AppName=customermanagement
+      - Eureka__Instance__HostName=customermanagement
+      - Eureka__Instance__Port=8080
+      - Eureka__Instance__PreferIpAddress=false
+      - Eureka__Instance__HealthCheckUrlPath=/health
+    depends_on:
+      eureka:
+        condition: service_healthy
 
   apigateway:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - Eureka__Client__ServiceUrl=http://eureka:8761/eureka/
+      - Eureka__Client__ShouldRegisterWithEureka=false
+      - Eureka__Client__ShouldFetchRegistry=true
     ports:
       - "5074:8080"
+    depends_on:
+      eureka:
+        condition: service_healthy
+      accountmanagement:
+        condition: service_started
+      customermanagement:
+        condition: service_started

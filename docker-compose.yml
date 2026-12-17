@@ -1,4 +1,7 @@
 services:
+  eureka:
+    image: steeltoeoss/eureka-server
+  
   accountmanagement:
     image: ${DOCKER_REGISTRY-}accountmanagement
     build:

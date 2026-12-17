@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AccountManagement.Controllers
 {
+    [Route("api/[controller]")]
     [ApiController]
-    [Route("[controller]")]
     public class AccountController : ControllerBase
     {
         private readonly IAccountService _accountService;

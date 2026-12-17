@@ -1,13 +1,17 @@
 using CustomerManagement.Clients;
 using CustomerManagement.Repositories;
 using CustomerManagement.Services;
-using Scalar.AspNetCore;
+using Steeltoe.Discovery.Eureka;
+using Steeltoe.Discovery.HttpClients;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+builder.Services.AddEurekaDiscoveryClient();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -18,7 +22,7 @@ builder.Services.AddHttpClient<IAccountServiceClient, AccountServiceClient>(clie
 {
     var baseUrl = builder.Configuration["AccountService:BaseUrl"] ?? throw new InvalidOperationException("AccountService:BaseUrl is not configured");
     client.BaseAddress = new Uri(baseUrl);
-});
+}).AddServiceDiscovery();
 
 var app = builder.Build();
 
@@ -26,12 +30,18 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-
-    app.MapScalarApiReference();
 }
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Simple health & info endpoint
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
+app.MapGet("/info", () => Results.Ok(new
+{
+    app = "customermanagement",
+    version = "1.0.0"
+}));
 
 app.Run();
