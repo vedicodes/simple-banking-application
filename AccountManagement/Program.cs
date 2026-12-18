@@ -1,4 +1,5 @@
 using AccountManagement.Clients;
+using AccountManagement.Handlers;
 using AccountManagement.Repositories;
 using AccountManagement.Services;
 using Steeltoe.Discovery.Eureka;
@@ -24,6 +25,9 @@ builder.Services.AddHttpClient<ICustomerServiceClient, CustomerServiceClient>(cl
     client.BaseAddress = new Uri(baseUrl);
 }).AddServiceDiscovery();
 
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -31,6 +35,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();
 
 app.UseAuthorization();
 
