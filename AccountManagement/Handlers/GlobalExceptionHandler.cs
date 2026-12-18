@@ -1,34 +1,41 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AccountManagement.Handlers
 {
     public class GlobalExceptionHandler : IExceptionHandler
     {
-        private readonly IHostEnvironment _env;
-
-        public GlobalExceptionHandler(IHostEnvironment env)
+        public async ValueTask<bool> TryHandleAsync(
+            HttpContext httpContext,
+            Exception exception,
+            CancellationToken cancellationToken)
         {
-            _env = env;
-        }
-
-        public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
-        {
-            var (statusCode, message) = exception switch
+            var (statusCode, title, detail) = exception switch
             {
-                ArgumentException => (StatusCodes.Status400BadRequest, exception.Message),
-                _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred.")
+                ArgumentException => (
+                    StatusCodes.Status400BadRequest,
+                    "Bad Request",
+                    exception.Message),
+
+                _ => (
+                    StatusCodes.Status500InternalServerError,
+                    "Internal Server Error",
+                    "An unexpected error occurred.")
             };
+
+            var problemDetails = new ProblemDetails
+            {
+                Status = statusCode,
+                Title = title,
+                Detail = detail,
+                Instance = httpContext.Request.Path
+            };
+
+            problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
+            problemDetails.Extensions["service"] = "accountmanagement";
 
             httpContext.Response.StatusCode = statusCode;
-            httpContext.Response.ContentType = "application/json";
-
-            var response = new
-            {
-                error = message,
-                detail = _env.IsDevelopment() && statusCode == 500 ? exception.ToString() : null
-            };
-
-            await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);
+            await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;
         }

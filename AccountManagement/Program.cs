@@ -37,6 +37,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 app.UseAuthorization();
 

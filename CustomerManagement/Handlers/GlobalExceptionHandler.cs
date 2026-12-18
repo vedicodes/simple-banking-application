@@ -1,28 +1,41 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CustomerManagement.Handlers
 {
     public class GlobalExceptionHandler : IExceptionHandler
     {
-        private readonly IHostEnvironment _env;
-
-        public GlobalExceptionHandler(IHostEnvironment env)
+        public async ValueTask<bool> TryHandleAsync(
+            HttpContext httpContext,
+            Exception exception,
+            CancellationToken cancellationToken)
         {
-            _env = env;
-        }
-
-        public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
-        {
-            httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            httpContext.Response.ContentType = "application/json";
-
-            var response = new
+            var (statusCode, title, detail) = exception switch
             {
-                error = "An unexpected error occurred.",
-                detail = _env.IsDevelopment() ? exception.Message : null
+                ArgumentException => (
+                    StatusCodes.Status400BadRequest,
+                    "Bad Request",
+                    exception.Message),
+
+                _ => (
+                    StatusCodes.Status500InternalServerError,
+                    "Internal Server Error",
+                    "An unexpected error occurred.")
             };
 
-            await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);
+            var problemDetails = new ProblemDetails
+            {
+                Status = statusCode,
+                Title = title,
+                Detail = detail,
+                Instance = httpContext.Request.Path
+            };
+
+            problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
+            problemDetails.Extensions["service"] = "customermanagement";
+
+            httpContext.Response.StatusCode = statusCode;
+            await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;
         }
