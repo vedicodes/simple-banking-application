@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Bench Bank.postman_collection.json" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="AccountManagement/AccountManagement.csproj" Id="c48030fb-f074-4977-8c2c-afbf1122b4bb" />
   <Project Path="ApiGateway/ApiGateway.csproj" Id="3c381786-a760-4507-b9fb-3b27e455ee4c" />
   <Project Path="CustomerManagement/CustomerManagement.csproj" />

@@ -1,0 +1,227 @@
+{
+  "info": {
+    "_postman_id": "9b67724d-8864-43c8-b12f-60b17666cd4a",
+    "name": "Bench Bank",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60929837",
+    "_collection_link": "https://go.postman.co/collection/60929837-9b67724d-8864-43c8-b12f-60b17666cd4a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Deposit",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Amount\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/accounts/01a283c5-139d-7677-bc66-ef9c47b88b7e/deposit",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "accounts",
+                "01a283c5-139d-7677-bc66-ef9c47b88b7e",
+                "deposit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Withdraw",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Amount\": 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/accounts/01a283c5-139d-7677-bc66-ef9c47b88b7e/withdraw",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "accounts",
+                "01a283c5-139d-7677-bc66-ef9c47b88b7e",
+                "withdraw"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/accounts/01a283c5-139d-7677-bc66-ef9c47b88b7e",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "accounts",
+                "01a283c5-139d-7677-bc66-ef9c47b88b7e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/accounts/01a283c5-139d-7677-bc66-ef9c47b88b7e",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "accounts",
+                "01a283c5-139d-7677-bc66-ef9c47b88b7e"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/customers/01a283c0-8c3a-758c-9036-80e15525d0a7",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "01a283c0-8c3a-758c-9036-80e15525d0a7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/customers/",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "customers",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Firstname\": \"John\",\r\n    \"Lastname\": \"Doe\",\r\n    \"Email\": \"john.doe@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/customers/",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "customers",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Firstname\": \"Jane\",\r\n    \"Lastname\": \"Doe\",\r\n    \"Email\": \"jane.doe@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/customers/01a283c0-8c3a-758c-9036-80e15525d0a7",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "01a283c0-8c3a-758c-9036-80e15525d0a7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/customers/01a283c0-8c3a-758c-9036-80e15525d0a7",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "01a283c0-8c3a-758c-9036-80e15525d0a7"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseUrl",
+      "value": ""
+    }
+  ]
+}
