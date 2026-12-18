@@ -43,12 +43,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Simple health & info endpoint
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
-app.MapGet("/info", () => Results.Ok(new
-{
-    app = "accountmanagement",
-    version = "1.0.0"
-}));
-
 app.Run();
